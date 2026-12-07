@@ -6,8 +6,8 @@ export const projects: Project[] = [
     category: 'Voice AI',
     description:
       'Live, multi-tenant AI phone receptionist for New York restaurants and home services, with OpenAI Realtime voice over Twilio, CRM, kitchen flow, Toast/Square/Clover POS and Stripe.',
-    image: '/project/sloancode.png',
-    link: 'https://restaurant.sloancode.com/',
+    image: '/project/sloancode.jpg',
+    link: 'https://app.sloancode.com/',
     technologies: [
       'OpenAI Realtime',
       'Twilio',
@@ -16,9 +16,23 @@ export const projects: Project[] = [
       'PostgreSQL',
       'Next.js',
     ],
-    live: 'https://restaurant.sloancode.com/',
+    live: 'https://app.sloancode.com/',
     details: false,
     projectDetailsPageSlug: '/projects/sloancode',
+    isWorking: true,
+  },
+  {
+    title: 'EON',
+    category: 'LLM agents',
+    image: '/project/eon.jpg',
+    description:
+      'Open-source living world where every inhabitant is an LLM agent and players can be born as one. The whole simulation runs inside Postgres (PL/pgSQL, pg_cron) on free tiers.',
+    link: 'https://eon-rose.vercel.app',
+    technologies: ['Next.js', 'Supabase', 'PostgreSQL', 'PL/pgSQL', 'pg_cron'],
+    github: 'https://github.com/samim-reza/EON',
+    live: 'https://eon-rose.vercel.app',
+    details: false,
+    projectDetailsPageSlug: '/projects/eon',
     isWorking: true,
   },
   {
@@ -57,6 +71,20 @@ export const projects: Project[] = [
     isWorking: true,
   },
   {
+    title: 'Hide Me',
+    category: 'Privacy',
+    image: '/project/hideme.jpg',
+    description:
+      'Share photos and documents as view-only links that expire. Files are encrypted in the browser with AES-256-GCM, so the server never holds the key.',
+    link: 'https://hideme.samimreza.me',
+    technologies: ['React', 'TypeScript', 'Cloudflare Workers', 'Workers KV'],
+    github: 'https://github.com/samim-reza/HideMe',
+    live: 'https://hideme.samimreza.me',
+    details: false,
+    projectDetailsPageSlug: '/projects/hideme',
+    isWorking: true,
+  },
+  {
     title: 'KobitaLM',
     category: 'Research',
     image: '/project/kobitalm.jpg',
@@ -75,7 +103,7 @@ export const projects: Project[] = [
     category: 'Research',
     image: '/project/iris.jpg',
     description:
-      'Human-in-the-loop active learning under noisy annotators, with a reliability gate and an introspection head. 285 reproducible runs on Fashion-MNIST, BloodMNIST and CIFAR-10.',
+      'Human-in-the-loop active learning under noisy annotators, with a reliability gate and an introspection head. 285 reproducible runs on Fashion-MNIST, BloodMNIST and CIFAR-10. Under review at Elsevier Knowledge-Based Systems.',
     link: 'https://github.com/samim-reza/IRIS',
     technologies: ['PyTorch', 'Python', 'Active learning'],
     github: 'https://github.com/samim-reza/IRIS',

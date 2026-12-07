@@ -10,9 +10,10 @@ export const heroConfig = {
   role: 'Senior AI Software Engineer',
   company: 'SloanCode',
   companyCity: 'New York',
-  founderOf: [
-    { name: 'Callisa', href: 'https://www.banglabot.xyz' },
-    { name: 'Wasilah', href: 'https://mywasilah.com' },
+  // Read as one sentence: "Founder of Callisa and creator of Wasilah."
+  ventures: [
+    { role: 'Founder', name: 'Callisa', href: 'https://www.banglabot.xyz' },
+    { role: 'Creator', name: 'Wasilah', href: 'https://mywasilah.com' },
   ],
   summary: 'I build voice agents, RAG systems and ML pipelines.',
   // The live call path behind the SloanCode receptionist.
@@ -21,15 +22,15 @@ export const heroConfig = {
     {
       name: 'SloanCode',
       detail: 'Senior AI Software Engineer',
-      href: 'https://restaurant.sloancode.com/',
-    },
-    {
-      name: 'Nuhu Labs',
-      detail: 'Byakaron for Linux',
-      href: 'https://nuhulabs.com',
+      href: 'https://app.sloancode.com/',
     },
     { name: 'Callisa', detail: 'Founder', href: 'https://www.banglabot.xyz' },
-    { name: 'Wasilah', detail: 'Founder', href: 'https://mywasilah.com' },
+    { name: 'Wasilah', detail: 'Creator', href: 'https://mywasilah.com' },
+    {
+      name: 'EON',
+      detail: 'Open-source LLM agent world',
+      href: 'https://eon-rose.vercel.app',
+    },
   ],
   buttons: [
     {

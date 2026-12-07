@@ -171,7 +171,7 @@ function currentExperience(knowledge: Knowledge): Record<string, Json> | null {
 }
 
 function currentRoleAnswer(): string {
-  return 'I work full-time and remote from Dhaka as a Senior AI Software Engineer at SloanCode, and I also work full-time and remote from Dhaka as a Machine Learning Engineer at Brandifies.';
+  return 'I work full-time and remote from Dhaka as a Senior AI Software Engineer at SloanCode. On the side I run Callisa, which I founded, and Wasilah, which I created.';
 }
 
 function isPhoneQuestion(question: string): boolean {

@@ -71,7 +71,7 @@ export default function Hero() {
     role,
     company,
     companyCity,
-    founderOf,
+    ventures,
     summary,
     callStack,
     now,
@@ -104,10 +104,12 @@ export default function Hero() {
             </h1>
             <p className="text-muted-foreground max-w-[60ch] text-base md:text-lg">
               <b className="text-foreground font-bold">{role}</b> at {company},{' '}
-              {companyCity}. Founder of{' '}
-              {founderOf.map((f, i) => (
+              {companyCity}.{' '}
+              {ventures.map((f, i) => (
                 <React.Fragment key={f.name}>
-                  {i > 0 && ' and '}
+                  {i === 0
+                    ? `${f.role} of `
+                    : ` and ${f.role.toLowerCase()} of `}
                   <TrackedLink
                     href={f.href}
                     target="_blank"

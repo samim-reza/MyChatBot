@@ -13,9 +13,9 @@ export const siteConfig = {
   name: heroConfig.name,
   title: 'Samim Reza — Portfolio',
   description:
-    'Senior AI Software Engineer building AI voice agents, RAG systems, ML pipelines, and full-stack apps. Founder of Callisa and Wasilah.',
+    'Senior AI Software Engineer building AI voice agents, LLM agents, RAG systems, ML pipelines, and full-stack apps. Founder of Callisa and creator of Wasilah.',
   url: process.env.NEXT_PUBLIC_URL || 'https://samimreza.me',
-  ogImage: '/meta/opengraph-image-v3.png',
+  ogImage: '/meta/opengraph-image-v4.png',
   author: {
     name: about.name,
     twitter: '@samimreza',
@@ -49,7 +49,7 @@ export const pageMetadata: Record<string, PageMeta> = {
       'projects',
       'developer',
     ],
-    ogImage: '/meta/hero-v3.png',
+    ogImage: '/meta/hero-v4.png',
     twitterCard: 'summary_large_image',
   },
   '/chat': {
@@ -81,22 +81,31 @@ export const pageMetadata: Record<string, PageMeta> = {
       'ml engineer',
       'robotics',
     ],
-    ogImage: '/meta/work-v3.png',
+    ogImage: '/meta/work-v4.png',
     twitterCard: 'summary_large_image',
   },
   '/projects': {
     title: 'Projects - Portfolio',
     description:
-      'Voice AI products, SaaS platforms, ML research, and full-stack applications, including Callisa, Wasilah, KobitaLM, and IRIS.',
-    keywords: ['projects', 'AI', 'voice AI', 'RAG', 'fastapi', 'callisa'],
-    ogImage: '/meta/projects-v3.png',
+      'Voice AI products, LLM agent worlds, SaaS platforms, ML research, and full-stack applications, including SloanCode, EON, Callisa, Wasilah, Hide Me, and KobitaLM.',
+    keywords: [
+      'projects',
+      'AI',
+      'voice AI',
+      'LLM agents',
+      'RAG',
+      'fastapi',
+      'callisa',
+      'eon',
+    ],
+    ogImage: '/meta/projects-v4.png',
     twitterCard: 'summary_large_image',
   },
   '/resume': {
     title: 'Resume - Samim Reza',
     description: `View and download ${about.name}'s professional resume and CV.`,
     keywords: ['resume', 'cv', 'ml engineer', 'samim reza'],
-    ogImage: '/meta/resume-v3.png',
+    ogImage: '/meta/resume-v4.png',
     twitterCard: 'summary',
   },
 };

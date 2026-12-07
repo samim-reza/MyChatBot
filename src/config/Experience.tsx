@@ -14,8 +14,8 @@ export interface Experience {
   isBlur?: boolean;
 }
 
-// Employment only. Things Samim founded on the side (Callisa, Wasilah) live in
-// the hero and the project list instead.
+// Employment only. Things Samim founded or created on the side (Callisa,
+// Wasilah) live in the hero and the project list instead.
 export const experiences: Experience[] = [
   {
     isCurrent: true,
@@ -26,6 +26,7 @@ export const experiences: Experience[] = [
       'Engineer a live, multi-tenant AI phone receptionist SaaS for New York restaurants and home services.',
       'Own the AI voice workflow (OpenAI Realtime, Twilio), the FastAPI and Redis backend, Next.js portals, CRM and kitchen flow.',
       'Integrated Toast, Square and Clover POS and Stripe; added tenant-scoped roles, MFA and secret scanning.',
+      'Own DevOps: GitLab CI/CD, Docker Compose across dev, UAT and prod, Terraform on AWS, Caddy and Prometheus alerting.',
     ],
     startDate: 'May 2026',
     endDate: 'Present',
@@ -37,21 +38,23 @@ export const experiences: Experience[] = [
       'PostgreSQL',
       'Next.js',
       'Stripe',
+      'Terraform',
+      'AWS',
     ],
-    website: 'https://restaurant.sloancode.com/',
+    website: 'https://app.sloancode.com/',
   },
   {
-    isCurrent: true,
+    isCurrent: false,
     company: 'Nuhu Labs',
     position: 'Software Engineer',
     location: 'Remote from Dhaka, Bangladesh',
     description: [
-      'Shipping the Linux port of Byakaron, a Bangla phonetic keyboard, on the shared Zig engine through its C ABI.',
+      'Shipped the Linux port of Byakaron, a Bangla phonetic keyboard, on the shared Zig engine through its C ABI.',
       'Built the IBus/Fcitx5 input method in C, a GTK3 companion app, and the .deb and Flatpak packaging.',
-      'Released v0.2.0 with Wayland CI.',
+      'Released Linux v0.2.0 with Wayland CI and a one-command installer on nuhulabs.com.',
     ],
-    startDate: 'Aug 2026',
-    endDate: 'Present',
+    startDate: 'Sept 2026',
+    endDate: 'Nov 2026',
     technologies: ['C', 'Zig', 'IBus', 'Fcitx5', 'GTK3', 'Flatpak'],
     website: 'https://nuhulabs.com',
   },
