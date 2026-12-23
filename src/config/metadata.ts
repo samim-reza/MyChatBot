@@ -15,7 +15,7 @@ export const siteConfig = {
   description:
     'Senior AI Software Engineer building AI voice agents, LLM agents, RAG systems, ML pipelines, and full-stack apps. Founder of Callisa and creator of Wasilah.',
   url: process.env.NEXT_PUBLIC_URL || 'https://samimreza.me',
-  ogImage: '/meta/opengraph-image-v4.png',
+  ogImage: '/meta/home-v5.png',
   author: {
     name: about.name,
     twitter: '@samimreza',
@@ -49,7 +49,7 @@ const pageMetadata: Record<string, PageMeta> = {
       'projects',
       'developer',
     ],
-    ogImage: '/meta/hero-v4.png',
+    ogImage: '/meta/home-v5.png',
     twitterCard: 'summary_large_image',
   },
   '/chat': {
@@ -98,14 +98,14 @@ const pageMetadata: Record<string, PageMeta> = {
       'callisa',
       'eon',
     ],
-    ogImage: '/meta/projects-v4.png',
+    ogImage: '/meta/projects-v5.png',
     twitterCard: 'summary_large_image',
   },
   '/resume': {
     title: 'Resume - Samim Reza',
     description: `View and download ${about.name}'s professional resume and CV.`,
     keywords: ['resume', 'cv', 'ml engineer', 'samim reza'],
-    ogImage: '/meta/resume-v4.png',
+    ogImage: '/meta/resume-v5.png',
     twitterCard: 'summary',
   },
 };

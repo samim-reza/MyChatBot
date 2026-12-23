@@ -39,7 +39,7 @@ Errors are written to `stderr.log` in that folder.
 
 ## Preview images
 
-WhatsApp, Facebook and LinkedIn cache preview images by URL for a long time. When one changes, give it a new name (`hero-v5.png` becomes `hero-v6.png`) and update `src/config/metadata.ts`.
+WhatsApp, Facebook and LinkedIn cache preview images by URL for a long time. When one changes, give it a new name (`home-v5.png` becomes `home-v6.png`) and update `src/config/metadata.ts`.
 
 ## Why the upload is manual
 
