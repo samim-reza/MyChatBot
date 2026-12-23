@@ -1,30 +1,21 @@
 'use client';
 
+import Tag from '@/components/common/Tag';
+import Github from '@/components/icons/Github';
+import Website from '@/components/icons/Website';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-} from '@/components/ui/card';
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
-import { useUmami } from '@/hooks/use-umami';
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
+import { useAnalytics } from '@/hooks/use-analytics';
 import type { AnalyticsEventData } from '@/types/analytics';
 import { type Project } from '@/types/project';
 import Image from 'next/image';
 import Link from 'next/link';
-import React, { useState } from 'react';
+import React from 'react';
 
-import Tag from '../common/Tag';
-import ArrowRight from '../svgs/ArrowRight';
-import Github from '../svgs/Github';
-import PlayCircle from '../svgs/PlayCircle';
-import Website from '../svgs/Website';
-import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 import { ProjectCover } from './ProjectCover';
 
 interface ProjectCardProps {
@@ -32,17 +23,7 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const [dialogOpen, setDialogOpen] = useState<boolean>(false);
-  const { trackEvent } = useUmami();
-
-  // Stable, human-readable id derived from the project's details route, e.g.
-  // '/projects/sleek-portfolio' -> 'sleek-portfolio'. Keeps every project
-  // uniquely identifiable in the dashboard with no per-project config.
-  const projectId =
-    project.projectDetailsPageSlug.split('/').filter(Boolean).pop() ??
-    project.title;
-  const hasProjectLink = Boolean(project.link && project.link !== '#');
-  const hasDetailsPage = project.details;
+  const { trackEvent } = useAnalytics();
 
   const trackProject = (
     action: AnalyticsEventData['project_click']['action'],
@@ -50,7 +31,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
     trackEvent({
       name: 'project_click',
       data: {
-        projectId,
+        projectId: project.slug,
         projectTitle: project.title,
         action,
         location: 'project_card',
@@ -72,48 +53,13 @@ export function ProjectCard({ project }: ProjectCardProps) {
           ) : (
             <ProjectCover project={project} />
           )}
-          {project.video && (
-            <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-              <DialogTrigger asChild>
-                <div className="absolute inset-0 flex cursor-pointer items-center justify-center bg-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100 hover:backdrop-blur-xs">
-                  <button
-                    className="flex size-16 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm transition-colors duration-200 group-hover:cursor-pointer hover:bg-white/30"
-                    onClick={() => trackProject('play_video')}
-                  >
-                    <PlayCircle />
-                  </button>
-                </div>
-              </DialogTrigger>
-              <DialogContent className="w-full max-w-4xl border-0 p-0">
-                <div className="aspect-video w-full">
-                  <video
-                    className="h-full w-full rounded-lg object-cover"
-                    src={project.video}
-                    autoPlay
-                    loop
-                    controls
-                  />
-                </div>
-                <DialogTitle className="sr-only">{project.title}</DialogTitle>
-              </DialogContent>
-            </Dialog>
-          )}
         </div>
       </CardHeader>
 
       <CardContent className="flex flex-1 flex-col gap-3 px-2 pt-4 pb-2">
         {/* Title and links */}
         <div className="flex items-start justify-between gap-4">
-          {hasDetailsPage ? (
-            <Link
-              href={project.projectDetailsPageSlug}
-              onClick={() => trackProject('view_details')}
-            >
-              <h3 className="group-hover:text-primary text-lg leading-tight font-bold transition-colors">
-                {project.title}
-              </h3>
-            </Link>
-          ) : hasProjectLink ? (
+          {project.link ? (
             <Link
               href={project.link}
               target="_blank"
@@ -128,7 +74,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <h3 className="text-lg leading-tight font-bold">{project.title}</h3>
           )}
           <div className="flex shrink-0 items-center gap-2">
-            {hasProjectLink && (
+            {project.link && (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Link
@@ -177,18 +123,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
           ))}
         </div>
       </CardContent>
-
-      {project.details && (
-        <CardFooter className="flex justify-end px-2 pt-2 pb-1">
-          <Link
-            href={project.projectDetailsPageSlug}
-            className="text-muted-foreground hover:text-foreground flex items-center gap-2 text-sm underline-offset-4 transition-colors hover:underline"
-            onClick={() => trackProject('view_details')}
-          >
-            View Details <ArrowRight className="size-4" />
-          </Link>
-        </CardFooter>
-      )}
     </Card>
   );
 }

@@ -1,4 +1,4 @@
-import { type Experience } from '@/config/Experience';
+import { type Experience } from '@/config/experience';
 import React from 'react';
 
 import { ExperienceCard } from './ExperienceCard';

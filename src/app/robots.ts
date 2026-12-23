@@ -1,4 +1,4 @@
-import { siteConfig } from '@/config/Meta';
+import { siteConfig } from '@/config/metadata';
 import type { MetadataRoute } from 'next';
 
 export const dynamic = 'force-static';

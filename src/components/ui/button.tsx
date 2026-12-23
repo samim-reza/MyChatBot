@@ -1,7 +1,7 @@
 'use client';
 
+import { useAnalytics } from '@/hooks/use-analytics';
 import { useHapticFeedback } from '@/hooks/use-haptic-feedback';
-import { useUmami } from '@/hooks/use-umami';
 import { cn } from '@/lib/utils';
 import type { AnalyticsEvent } from '@/types/analytics';
 import { Slot } from '@radix-ui/react-slot';
@@ -59,7 +59,7 @@ function Button({
   }) {
   const Comp = asChild ? Slot : 'button';
   const { triggerHaptic, isMobile } = useHapticFeedback();
-  const { trackEvent } = useUmami();
+  const { trackEvent } = useAnalytics();
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (isMobile()) {

@@ -1,5 +1,5 @@
 import ChatPageClient from '@/app/chat/ChatPageClient';
-import { generateMetadata as getMetadata } from '@/config/Meta';
+import { generateMetadata as getMetadata } from '@/config/metadata';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = getMetadata('/chat');

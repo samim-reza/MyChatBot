@@ -1,13 +1,13 @@
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
+import SiteChatBubble from '@/components/chat/SiteChatBubble';
 import Footer from '@/components/common/Footer';
 import Navbar from '@/components/common/Navbar';
 import OnekoCat from '@/components/common/OnekoCat';
 import { Quote } from '@/components/common/Quote';
-import SiteChatBubble from '@/components/common/SiteChatBubble';
 import { ThemeProvider } from '@/components/common/ThemeProviders';
 import WelcomeGreeting from '@/components/common/WelcomeGreeting';
 import { Toaster } from '@/components/ui/sonner';
-import { generateMetadata as getMetadata, siteConfig } from '@/config/Meta';
+import { generateMetadata as getMetadata, siteConfig } from '@/config/metadata';
 import ReactLenis from 'lenis/react';
 import { Geist_Mono, Schibsted_Grotesk } from 'next/font/google';
 

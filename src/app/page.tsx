@@ -1,11 +1,11 @@
-import About from '@/components/landing/About';
-import CTA from '@/components/landing/CTA';
-import Experience from '@/components/landing/Experience';
-import Github from '@/components/landing/Github';
-import Hero from '@/components/landing/Hero';
-import Journey from '@/components/landing/Journey';
-import Projects from '@/components/landing/Projects';
-import Research from '@/components/landing/Research';
+import About from '@/components/home/About';
+import CTA from '@/components/home/CTA';
+import Experience from '@/components/home/Experience';
+import Github from '@/components/home/Github';
+import Hero from '@/components/home/Hero';
+import Journey from '@/components/home/Journey';
+import Projects from '@/components/home/Projects';
+import Research from '@/components/home/Research';
 import React from 'react';
 
 export default function page() {

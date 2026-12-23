@@ -1,31 +1,13 @@
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
-function trimUrl(url: string): { href: string; trailing: string } {
-  const match = url.match(/^(.*?)([),.;:!?]+)$/);
-  if (!match) return { href: url, trailing: '' };
-  const [, href, trailing] = match;
-  if (href.endsWith('/')) return { href: url, trailing: '' };
-  return { href, trailing };
-}
+const linkClass =
+  'font-medium break-words underline underline-offset-2 hover:opacity-80';
 
-export function autolinkText(text: string): string {
-  return text
-    .split(/(!?\[[^\]]*\]\([^)]+\))/)
-    .map((part, index) => {
-      if (index % 2 === 1) return part;
-      return part
-        .replace(/\bhttps?:\/\/[^\s<]+/gi, (url) => {
-          const { href, trailing } = trimUrl(url);
-          return `[${href}](${href})${trailing}`;
-        })
-        .replace(
-          /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi,
-          (email) => `[${email}](mailto:${email})`,
-        );
-    })
-    .join('');
-}
-
+/**
+ * Renders a chat message. GFM turns bare URLs and emails into links, and
+ * react-markdown's default URL filter blocks `javascript:` and similar.
+ */
 export default function ChatMarkdown({
   text,
   onPrimary = false,
@@ -35,31 +17,40 @@ export default function ChatMarkdown({
 }) {
   return (
     <ReactMarkdown
-      urlTransform={(url) => url}
+      remarkPlugins={[remarkGfm]}
       components={{
-        a: ({ href, children, ...props }) => (
+        a: ({ href, children }) => (
           <a
-            {...props}
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className={
-              onPrimary
-                ? 'font-medium break-all text-inherit underline underline-offset-2 hover:opacity-80'
-                : 'text-primary font-medium break-all underline underline-offset-2 hover:opacity-80'
-            }
+            className={`${linkClass} ${onPrimary ? 'text-inherit' : 'text-primary'}`}
           >
             {children}
           </a>
         ),
-        p: (props) => <p {...props} className="m-0 leading-relaxed" />,
-        ul: (props) => <ul {...props} className="m-0 pl-4" />,
-        ol: (props) => <ol {...props} className="m-0 pl-4" />,
-        li: (props) => <li {...props} className="m-0" />,
-        strong: (props) => <strong {...props} className="font-semibold" />,
+        p: ({ children }) => (
+          <p className="m-0 leading-relaxed [&+*]:mt-2">{children}</p>
+        ),
+        ul: ({ children }) => (
+          <ul className="m-0 list-disc space-y-1 pl-4 [&+*]:mt-2">
+            {children}
+          </ul>
+        ),
+        ol: ({ children }) => (
+          <ol className="m-0 list-decimal space-y-1 pl-4 [&+*]:mt-2">
+            {children}
+          </ol>
+        ),
+        li: ({ children }) => <li className="m-0 pl-0">{children}</li>,
+        table: ({ children }) => (
+          <div className="overflow-x-auto">
+            <table className="my-2 text-xs">{children}</table>
+          </div>
+        ),
       }}
     >
-      {autolinkText(text)}
+      {text}
     </ReactMarkdown>
   );
 }

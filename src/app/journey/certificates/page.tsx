@@ -3,8 +3,8 @@ import CertificatesGallery, {
   type Certificate,
 } from '@/components/journey/CertificatesGallery';
 import { Separator } from '@/components/ui/separator';
-import { certificates as configuredCertificates } from '@/config/Achievements';
-import { generateMetadata as getMetadata } from '@/config/Meta';
+import { certificates as configuredCertificates } from '@/config/achievements';
+import { generateMetadata as getMetadata } from '@/config/metadata';
 import fs from 'fs';
 import { Metadata } from 'next';
 import path from 'path';

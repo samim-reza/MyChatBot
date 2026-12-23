@@ -1,29 +1,18 @@
 import type { NextConfig } from 'next';
 
+/**
+ * `STATIC_EXPORT=1` builds the site as plain files for shared hosting, where
+ * the chat API runs separately (see docs/deployment.md). A static export cannot
+ * contain API routes, so those are named `route.api.ts` and only picked up when
+ * `api.ts` is one of the page extensions.
+ */
 const staticExport = process.env.STATIC_EXPORT === '1';
 
 const nextConfig: NextConfig = {
-  output: staticExport ? 'export' : 'standalone',
+  output: staticExport ? 'export' : undefined,
+  pageExtensions: staticExport ? ['tsx', 'ts'] : ['tsx', 'ts', 'api.ts'],
   trailingSlash: true,
-  ...(staticExport
-    ? {}
-    : {
-        async rewrites() {
-          return [
-            { source: '/api/chat/stream/', destination: '/api/chat/stream' },
-          ];
-        },
-      }),
-  images: {
-    unoptimized: true,
-    remotePatterns: [
-      { protocol: 'https', hostname: 'imagekit.io' },
-      { protocol: 'https', hostname: 'i.pinimg.com' },
-      { protocol: 'https', hostname: 'cdn.dribbble.com' },
-      { protocol: 'https', hostname: 'i.postimg.cc' },
-      { protocol: 'https', hostname: 'images-na.ssl-images-amazon.com' },
-    ],
-  },
+  images: { unoptimized: true },
 };
 
 export default nextConfig;

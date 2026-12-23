@@ -1,4 +1,4 @@
-import { quotes } from '@/config/Quote';
+import { quotes } from '@/config/quote';
 
 import Container from './Container';
 

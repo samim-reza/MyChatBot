@@ -1,8 +1,8 @@
 import Container from '@/components/common/Container';
 import ContactForm from '@/components/contact/ContactForm';
 import { Separator } from '@/components/ui/separator';
-import { contactConfig } from '@/config/Contact';
-import { generateMetadata as getMetadata } from '@/config/Meta';
+import { contactConfig } from '@/config/contact';
+import { generateMetadata as getMetadata } from '@/config/metadata';
 import { Metadata } from 'next';
 import React from 'react';
 

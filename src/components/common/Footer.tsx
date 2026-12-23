@@ -1,4 +1,4 @@
-import { footerConfig } from '@/config/Footer';
+import { footerConfig } from '@/config/footer';
 import React from 'react';
 
 import Container from './Container';

@@ -2,7 +2,7 @@
 
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import type { ChatMessage } from '@/lib/chat/client';
+import type { ChatMessage } from '@/hooks/use-chat';
 import { cn } from '@/lib/utils';
 
 export default function ChatMessageBubble({
@@ -45,17 +45,19 @@ export default function ChatMessageBubble({
             <ChatMarkdown text={message.text} onPrimary={isUser} />
           ) : (
             message.isStreaming && (
-              <span className="text-muted-foreground">Thinking...</span>
+              <span className="text-muted-foreground animate-pulse">
+                Thinking...
+              </span>
             )
           )}
-          {showTimestamp && (
+          {showTimestamp && message.time && (
             <p
               className={cn(
                 'mt-1 text-xs',
                 isUser ? 'text-primary-foreground/70' : 'text-muted-foreground',
               )}
             >
-              {message.timestamp}
+              {message.time}
             </p>
           )}
         </div>

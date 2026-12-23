@@ -1,5 +1,6 @@
 'use client';
 
+import Chat from '@/components/icons/Chat';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -18,7 +19,7 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { useUmami } from '@/hooks/use-umami';
+import { useAnalytics } from '@/hooks/use-analytics';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
@@ -26,22 +27,18 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import * as z from 'zod';
 
-import Chat from '../svgs/Chat';
-
 const contactFormSchema = z.object({
   name: z.string().min(2, {
     message: 'Name must be at least 2 characters.',
   }),
-  email: z.string().email({
+  email: z.email({
     message: 'Please enter a valid email address.',
   }),
   phone: z
     .string()
-    .min(10, {
-      message: 'Phone number must be at least 10 characters.',
-    })
-    .regex(/^[\+]?[1-9][\d]{0,15}$/, {
-      message: 'Please enter a valid phone number.',
+    .trim()
+    .regex(/^(\+?[\d\s().-]{7,20})?$/, {
+      message: 'Please enter a valid phone number, or leave it empty.',
     }),
   message: z
     .string()
@@ -57,7 +54,7 @@ type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { trackEvent } = useUmami();
+  const { trackEvent } = useAnalytics();
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
@@ -75,7 +72,7 @@ export default function ContactForm() {
     try {
       const subject = encodeURIComponent(`Portfolio contact from ${data.name}`);
       const body = encodeURIComponent(
-        `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}\n\n${data.message}`,
+        `Name: ${data.name}\nEmail: ${data.email}\n${data.phone ? `Phone: ${data.phone}\n` : ''}\n${data.message}`,
       );
 
       trackEvent({
@@ -133,7 +130,7 @@ export default function ContactForm() {
                 name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Phone *</FormLabel>
+                    <FormLabel>Phone</FormLabel>
                     <FormControl>
                       <Input placeholder="+1 (123) xxx-xxxx" {...field} />
                     </FormControl>

@@ -1,7 +1,7 @@
-import { BlogComponents } from '@/components/blog/BlogComponents';
 import Container from '@/components/common/Container';
+import { mdxComponents } from '@/components/journey/MdxComponents';
 import { Separator } from '@/components/ui/separator';
-import { generateMetadata as getMetadata } from '@/config/Meta';
+import { generateMetadata as getMetadata } from '@/config/metadata';
 import { getJourneyContent } from '@/lib/journey';
 import { Metadata } from 'next';
 import { MDXRemote } from 'next-mdx-remote/rsc';
@@ -48,7 +48,7 @@ export default function JourneyPage() {
         <Separator />
 
         <div className="prose prose-neutral dark:prose-invert max-w-none">
-          <MDXRemote source={data.content} components={BlogComponents} />
+          <MDXRemote source={data.content} components={mdxComponents} />
         </div>
       </div>
     </Container>

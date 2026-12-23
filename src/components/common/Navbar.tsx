@@ -1,4 +1,4 @@
-import { navbarConfig } from '@/config/Navbar';
+import { navbarConfig } from '@/config/navbar';
 import Image from 'next/image';
 import React from 'react';
 

@@ -2,7 +2,7 @@
  * Single source of truth for every analytics event the site can emit.
  *
  * To add a new event, add one entry here. The event-name union, the
- * discriminated `AnalyticsEvent` type, and the typing of `useUmami().trackEvent`
+ * discriminated `AnalyticsEvent` type, and the typing of `useAnalytics().trackEvent`
  * all derive from this map automatically, so the rest of the app stays type-safe
  * and the taxonomy scales without touching the hook.
  *
@@ -36,7 +36,7 @@ export type AnalyticsEventData = {
   project_click: {
     projectId: string;
     projectTitle: string;
-    action: 'view_details' | 'visit_website' | 'visit_github' | 'play_video';
+    action: 'visit_website' | 'visit_github';
     location?: string;
   };
   form_submit: {
@@ -53,9 +53,9 @@ export type AnalyticsEventData = {
     contentType: 'blog' | 'project' | 'experience';
     section: string;
   };
+  /** Never the text itself: visitors type names and emails into the chat. */
   chat_message_sent: {
-    message: string;
-    sender: 'user' | 'assistant';
+    length: number;
   };
   external_link_click: {
     url: string;

@@ -1,0 +1,23 @@
+{
+  "private": {
+    "birth_date": "2000-01-31",
+    "phone": "+0000000000"
+  },
+  "identity": {
+    "full_name": "Your Name",
+    "public_title": "Your title",
+    "lives_in": "Your city",
+    "email": "you@example.com",
+    "website": "https://example.com"
+  },
+  "availability": "Whether you are open to work.",
+  "education": [
+    {
+      "institution": "Your university",
+      "degree": "Your degree",
+      "duration": "2020 – 2024"
+    }
+  ],
+  "more_about_work": ["Facts the chatbot may share that are not on the site."],
+  "hobbies": ["Reading"]
+}

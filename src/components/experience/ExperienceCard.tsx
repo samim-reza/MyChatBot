@@ -1,28 +1,25 @@
-import { type Experience } from '@/config/Experience';
-import { cn } from '@/lib/utils';
+import Lamp from '@/components/common/Lamp';
+import Tag from '@/components/common/Tag';
+import Github from '@/components/icons/Github';
+import LinkedIn from '@/components/icons/LinkedIn';
+import Website from '@/components/icons/Website';
+import X from '@/components/icons/X';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
+import { type Experience } from '@/config/experience';
 import Link from 'next/link';
 import React from 'react';
-
-import Lamp from '../common/Lamp';
-import Tag from '../common/Tag';
-import Github from '../svgs/Github';
-import LinkedIn from '../svgs/LinkedIn';
-import Website from '../svgs/Website';
-import X from '../svgs/X';
-import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 
 interface ExperienceCardProps {
   experience: Experience;
 }
 
-const parseDescription = (text: string): string => {
-  return text.replace(/\*(.*?)\*/g, '<b>$1</b>');
-};
-
 export function ExperienceCard({ experience }: ExperienceCardProps) {
-  const hasWebsite = Boolean(experience.website && experience.website !== '#');
   const links = [
-    hasWebsite && {
+    experience.website && {
       href: experience.website,
       label: 'Visit Website',
       icon: <Website />,
@@ -54,14 +51,7 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex flex-col gap-1">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h3
-              className={cn(
-                'text-lg font-bold',
-                experience.isBlur ? 'blur-[5px]' : 'blur-none',
-              )}
-            >
-              {experience.company}
-            </h3>
+            <h3 className="text-lg font-bold">{experience.company}</h3>
             {links.map((link) => (
               <Tooltip key={link.label}>
                 <TooltipTrigger asChild>
@@ -92,10 +82,9 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
             <li
               key={description}
               className="before:bg-border relative pl-4 before:absolute before:top-[0.6em] before:left-0 before:size-1.5 before:rounded-full"
-              dangerouslySetInnerHTML={{
-                __html: parseDescription(description),
-              }}
-            />
+            >
+              {description}
+            </li>
           ))}
         </ul>
 

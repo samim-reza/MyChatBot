@@ -17,7 +17,3 @@ export function getJourneyContent() {
     return null;
   }
 }
-
-const journeyLib = { getJourneyContent };
-
-export default journeyLib;

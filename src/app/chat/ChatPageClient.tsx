@@ -2,28 +2,21 @@
 
 import ChatMessageBubble from '@/components/chat/ChatMessageBubble';
 import { TrackedLink } from '@/components/common/TrackedLink';
-import SendIcon from '@/components/svgs/SendIcon';
+import SendIcon from '@/components/icons/SendIcon';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { chatSuggestions } from '@/config/ChatPrompt';
-import { heroConfig, socialLinks } from '@/config/Hero';
-import { usePortfolioChat } from '@/hooks/use-portfolio-chat';
+import { chatConfig } from '@/config/chat';
+import { heroConfig, socialLinks } from '@/config/hero';
+import { useChat } from '@/hooks/use-chat';
 import type { KeyboardEvent } from 'react';
 
 export default function ChatPageClient() {
-  const {
-    messages,
-    newMessage,
-    setNewMessage,
-    isLoading,
-    submitMessage,
-    messagesEndRef,
-  } = usePortfolioChat();
+  const { messages, draft, setDraft, isLoading, send, scrollRef } = useChat();
 
   const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
-      void submitMessage(newMessage);
+      void send(draft);
     }
   };
 
@@ -63,12 +56,12 @@ export default function ChatPageClient() {
               Quick prompts
             </h2>
             <div className="flex flex-wrap gap-2">
-              {chatSuggestions.map((suggestion) => (
+              {chatConfig.suggestions.map((suggestion) => (
                 <Button
                   key={suggestion}
                   variant="outline"
                   size="sm"
-                  onClick={() => void submitMessage(suggestion)}
+                  onClick={() => void send(suggestion)}
                   disabled={isLoading}
                   className="h-auto justify-start px-3 py-2 text-left text-xs whitespace-normal"
                 >
@@ -101,7 +94,7 @@ export default function ChatPageClient() {
           </section>
         </aside>
 
-        <section className="bg-card flex min-h-[70vh] flex-col overflow-hidden rounded-xl border">
+        <section className="bg-card flex h-[calc(100dvh-10rem)] min-h-[28rem] flex-col overflow-hidden rounded-xl border">
           <header className="flex items-center justify-between border-b px-5 py-4">
             <div>
               <h2 className="text-base font-semibold">
@@ -117,31 +110,37 @@ export default function ChatPageClient() {
             </div>
           </header>
 
-          <div className="flex-1 space-y-4 overflow-y-auto p-5">
+          <div
+            ref={scrollRef}
+            data-lenis-prevent
+            aria-live="polite"
+            className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-5"
+          >
             {messages.map((message) => (
               <ChatMessageBubble key={message.id} message={message} />
             ))}
-            <div ref={messagesEndRef} />
           </div>
 
           <form
             className="border-t p-4"
             onSubmit={(event) => {
               event.preventDefault();
-              void submitMessage(newMessage);
+              void send(draft);
             }}
           >
             <div className="flex gap-2">
               <textarea
-                value={newMessage}
-                onChange={(event) => setNewMessage(event.target.value)}
+                name="question"
+                aria-label="Your question"
+                value={draft}
+                maxLength={chatConfig.maxQuestionLength}
+                onChange={(event) => setDraft(event.target.value)}
                 onKeyDown={handleKeyDown}
-                disabled={isLoading}
                 rows={1}
                 placeholder="Ask about projects, experience, education, or contact details."
                 className="border-input bg-background min-h-11 flex-1 resize-none rounded-md border px-3 py-2 text-sm outline-none focus-visible:ring-2"
               />
-              <Button type="submit" disabled={!newMessage.trim() || isLoading}>
+              <Button type="submit" disabled={!draft.trim() || isLoading}>
                 {isLoading ? (
                   <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
                 ) : (

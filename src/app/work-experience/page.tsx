@@ -1,8 +1,8 @@
 import Container from '@/components/common/Container';
 import { ExperienceList } from '@/components/experience/ExperienceList';
 import { Separator } from '@/components/ui/separator';
-import { experiences } from '@/config/Experience';
-import { generateMetadata as getMetadata } from '@/config/Meta';
+import { experiences } from '@/config/experience';
+import { generateMetadata as getMetadata } from '@/config/metadata';
 import { Metadata } from 'next';
 import { Robots } from 'next/dist/lib/metadata/types/metadata-types';
 

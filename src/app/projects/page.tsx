@@ -1,8 +1,8 @@
 import Container from '@/components/common/Container';
 import { ProjectList } from '@/components/projects/ProjectList';
 import { Separator } from '@/components/ui/separator';
-import { generateMetadata as getMetadata } from '@/config/Meta';
-import { projects } from '@/config/Projects';
+import { generateMetadata as getMetadata } from '@/config/metadata';
+import { projects } from '@/config/projects';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

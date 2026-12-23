@@ -1,38 +1,25 @@
 # Dependencies
 node_modules/
-.pnp
-.pnp.*
 
-# Next.js
+# Build output
 .next/
 out/
+dist/
+coverage/
 next-env.d.ts
 *.tsbuildinfo
 
-# Env and secrets
+# Secrets and private data
 .env
 .env.*
 !.env.example
-src/server/personal.json
-src/server/cv.tex
-
-# Legacy Python paths (removed from the app)
-data/
-data/personal.json
-data/cv.tex
-data/chroma_db/
-
-# Logs and OS
-*.log
-.DS_Store
-
-# Local artifacts
-coverage/
-.vercel/
-image/
-out/
-.export-api-park/
 *.pem
+data/*
+!data/profile.example.json
 
-# Deploy artifacts
-dist/
+# Local files
+.DS_Store
+.vscode/
+*.log
+/cv/
+/image/

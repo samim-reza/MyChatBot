@@ -1,4 +1,4 @@
-import { catConfig } from '@/config/Cat';
+import { catConfig } from '@/config/cat';
 import Script from 'next/script';
 import React from 'react';
 

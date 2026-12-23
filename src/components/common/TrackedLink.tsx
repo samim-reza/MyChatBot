@@ -1,6 +1,6 @@
 'use client';
 
-import { useUmami } from '@/hooks/use-umami';
+import { useAnalytics } from '@/hooks/use-analytics';
 import type { AnalyticsEvent } from '@/types/analytics';
 import Link from 'next/link';
 import * as React from 'react';
@@ -8,7 +8,7 @@ import * as React from 'react';
 type LinkProps = React.ComponentProps<typeof Link>;
 
 /**
- * Drop-in replacement for Next.js `Link` that fires an Umami
+ * Drop-in replacement for Next.js `Link` that fires an analytics
  * event on click. Mirrors the `track` prop on the `Button` component so any
  * link across the site — including those rendered inside server components —
  * can opt into analytics with a single, type-safe prop, e.g.
@@ -19,7 +19,7 @@ export function TrackedLink({
   onClick,
   ...props
 }: LinkProps & { track?: AnalyticsEvent }) {
-  const { trackEvent } = useUmami();
+  const { trackEvent } = useAnalytics();
 
   return (
     <Link

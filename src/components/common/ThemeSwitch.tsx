@@ -1,15 +1,14 @@
 'use client';
 
-import { useUmami } from '@/hooks/use-umami';
+import Moon from '@/components/icons/Moon';
+import Sun from '@/components/icons/Sun';
+import { Button } from '@/components/ui/button';
+import { useAnalytics } from '@/hooks/use-analytics';
 import { cn } from '@/lib/utils';
 import { useTheme } from 'next-themes';
 import React, { useCallback, useEffect, useState } from 'react';
 
-import Moon from '../svgs/Moon';
-import Sun from '../svgs/Sun';
-import { Button } from '../ui/button';
-
-export const useThemeToggle = ({
+const useThemeToggle = ({
   variant = 'circle',
   start = 'center',
   blur = false,
@@ -22,7 +21,7 @@ export const useThemeToggle = ({
 } = {}) => {
   const { setTheme, resolvedTheme } = useTheme();
 
-  const { trackEvent } = useUmami();
+  const { trackEvent } = useAnalytics();
 
   const [isDark, setIsDark] = useState(false);
 
@@ -179,9 +178,9 @@ export const ThemeToggleButton = ({
 
 // ///////////////////////////////////////////////////////////////////////////
 
-export type AnimationVariant =
+type AnimationVariant =
   'circle' | 'rectangle' | 'gif' | 'polygon' | 'circle-blur';
-export type AnimationStart =
+type AnimationStart =
   | 'top-left'
   | 'top-right'
   | 'bottom-left'
@@ -276,7 +275,7 @@ const getTransformOrigin = (start: AnimationStart) => {
   }
 };
 
-export const createAnimation = (
+const createAnimation = (
   variant: AnimationVariant,
   start: AnimationStart = 'center',
   blur = false,

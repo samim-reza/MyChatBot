@@ -1,0 +1,6 @@
+.next
+out
+dist
+data/profile.json
+package-lock.json
+public

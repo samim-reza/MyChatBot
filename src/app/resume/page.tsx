@@ -1,7 +1,7 @@
 import Container from '@/components/common/Container';
 import { Separator } from '@/components/ui/separator';
-import { generateMetadata as getMetadata } from '@/config/Meta';
-import { resumeConfig } from '@/config/Resume';
+import { generateMetadata as getMetadata } from '@/config/metadata';
+import { resumeConfig } from '@/config/resume';
 import { Metadata } from 'next';
 import React from 'react';
 
