@@ -3,11 +3,9 @@ node_modules/
 
 # Build output
 .next/
-out/
 dist/
 coverage/
 next-env.d.ts
-*.tsbuildinfo
 
 # Secrets and private data
 .env
@@ -18,8 +16,7 @@ data/*
 !data/profile.example.json
 
 # Local files
-.DS_Store
 .vscode/
-*.log
-/cv/
 /image/
+.DS_Store
+*.log

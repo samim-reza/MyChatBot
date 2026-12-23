@@ -1,6 +1,6 @@
 # Contributing
 
-Setup is in the [README](README.md). This page covers the conventions.
+Setup is in the [README](../README.md). This page covers the conventions.
 
 ## Before you push
 

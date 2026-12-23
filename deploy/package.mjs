@@ -30,8 +30,12 @@ async function main() {
   await mkdir(inRoot('dist'));
 
   await run('npm', ['run', 'build:static']);
-  await cp(inRoot('deploy', 'cpanel', 'htaccess'), inRoot('out', '.htaccess'));
-  await run('zip', ['-qr', inRoot('dist', 'site.zip'), '.'], inRoot('out'));
+  await cp(inRoot('deploy', 'htaccess'), inRoot('dist', 'site', '.htaccess'));
+  await run(
+    'zip',
+    ['-qr', inRoot('dist', 'site.zip'), '.'],
+    inRoot('dist', 'site'),
+  );
 
   await run('npm', ['run', 'build:chat']);
   await cp(profile, inRoot('dist', 'chat-server', 'profile.json'));

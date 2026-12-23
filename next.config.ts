@@ -10,6 +10,7 @@ const staticExport = process.env.STATIC_EXPORT === '1';
 
 const nextConfig: NextConfig = {
   output: staticExport ? 'export' : undefined,
+  distDir: staticExport ? 'dist/site' : '.next',
   pageExtensions: staticExport ? ['tsx', 'ts'] : ['tsx', 'ts', 'api.ts'],
   trailingSlash: true,
   images: { unoptimized: true },

@@ -33,7 +33,7 @@ ANTHROPIC_API_KEY=...
 ANTHROPIC_WORKSPACE_ID=...   # only if your key needs it
 ```
 
-The archive never contains this file, so later deploys keep it. `deploy/cpanel/htaccess` points the web server at `startup.js` in the same folder and is included in `site.zip` as `.htaccess`.
+The archive never contains this file, so later deploys keep it. `deploy/htaccess` points the web server at `startup.js` in the same folder and is included in `site.zip` as `.htaccess`.
 
 Errors are written to `stderr.log` in that folder.
 

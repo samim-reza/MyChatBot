@@ -4,7 +4,7 @@ const compat = new FlatCompat({ baseDirectory: import.meta.dirname });
 
 const config = [
   {
-    ignores: ['.next/**', 'out/**', 'dist/**', 'public/**', 'next-env.d.ts'],
+    ignores: ['.next/**', 'dist/**', 'public/**', 'next-env.d.ts'],
   },
   ...compat.extends('next/core-web-vitals', 'next/typescript'),
 ];

@@ -32,9 +32,8 @@ src/
 │   └── standalone.ts   the same chat API as a plain Node server
 └── types/
 data/               private profile (only the example is committed)
-deploy/cpanel/      web server config for the live host
+deploy/             build and packaging for the live host
 docs/               how the chatbot works, how to deploy
-scripts/            build and packaging
 tests/
 ```
 
@@ -59,7 +58,7 @@ The résumé is `public/assets/documents/cv-main.pdf`.
 
 - [How the chatbot works](docs/chatbot.md)
 - [Deploying](docs/deployment.md)
-- [Contributing](CONTRIBUTING.md)
+- [Contributing](.github/CONTRIBUTING.md)
 
 ## License
 

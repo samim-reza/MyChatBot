@@ -14,15 +14,15 @@
     "build": "next build",
     "start": "next start",
     "build:static": "STATIC_EXPORT=1 next build",
-    "build:chat": "node scripts/build-chat-server.mjs",
+    "build:chat": "node deploy/build-chat-server.mjs",
     "start:chat": "node dist/chat-server/startup.js",
-    "package": "node scripts/package-deploy.mjs",
-    "test": "vitest run",
+    "package": "node deploy/package.mjs",
+    "test": "vitest run --config tests/vitest.config.mts",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run knip",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format": "prettier --write . '!public' '!package-lock.json'",
+    "format:check": "prettier --check . '!public' '!package-lock.json'",
     "knip": "knip",
     "prepare": "husky || true"
   },
@@ -32,6 +32,43 @@
       "eslint --fix"
     ],
     "*.{json,md,mdx,css,yml}": "prettier --write"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "importOrder": [
+      "^[./]"
+    ],
+    "importOrderSeparation": true,
+    "importOrderSortSpecifiers": true,
+    "plugins": [
+      "@trivago/prettier-plugin-sort-imports",
+      "prettier-plugin-tailwindcss"
+    ]
+  },
+  "postcss": {
+    "plugins": [
+      "@tailwindcss/postcss"
+    ]
+  },
+  "knip": {
+    "entry": [
+      "src/app/**/route.api.ts",
+      "src/server/standalone.ts"
+    ],
+    "project": [
+      "src/**/*.{ts,tsx}",
+      "deploy/**/*.mjs",
+      "tests/**/*.ts"
+    ],
+    "ignore": [
+      "src/components/ui/**"
+    ],
+    "ignoreDependencies": [
+      "@tailwindcss/typography",
+      "eslint-config-next",
+      "tailwindcss",
+      "tw-animate-css"
+    ]
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
