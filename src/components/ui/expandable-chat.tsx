@@ -75,6 +75,7 @@ const ExpandableChat: React.FC<ExpandableChatProps> = ({
           size="icon"
           className="absolute top-2 right-2 sm:hidden"
           onClick={toggleChat}
+          aria-label="Close chat"
         >
           <X className="h-4 w-4" />
         </Button>
@@ -143,6 +144,8 @@ const ExpandableChatToggle: React.FC<ExpandableChatToggleProps> = ({
     <Button
       variant="default"
       onClick={handleToggle}
+      aria-label={isOpen ? 'Close chat' : 'Open chat'}
+      aria-expanded={isOpen}
       className={cn(
         'flex h-14 w-14 items-center justify-center rounded-full shadow-md transition-all duration-300 hover:shadow-lg hover:shadow-black/30',
         className,
