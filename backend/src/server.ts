@@ -1,10 +1,8 @@
 /**
- * The chat API as a plain Node server, for shared hosting that cannot run
- * Next.js. The site itself is served there as static files.
+ * The chat API as a plain Node server. The site itself is static files.
  *
- * `npm run build:chat` bundles this into a single `startup.js`.
+ * `npm run build` bundles this into a single `dist/startup.js`.
  */
-import { createChatHandler } from '@/server/chat/handler';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import {
   type IncomingMessage,
@@ -13,6 +11,8 @@ import {
 } from 'node:http';
 import path from 'node:path';
 import { Readable } from 'node:stream';
+
+import { createChatHandler } from './chat/handler';
 
 declare const PhusionPassenger:
   { configure(options: { autoInstall: boolean }): void } | undefined;
@@ -30,9 +30,17 @@ function loadEnvFile(file: string) {
   }
 }
 
-loadEnvFile(path.join(__dirname, '.env.local'));
-loadEnvFile(path.join(__dirname, '.env'));
-process.env.CHAT_PROFILE_PATH ||= path.join(__dirname, 'profile.json');
+// On the host everything sits next to `startup.js`. In the repo, settings and
+// the profile are in `backend/`, which is where npm runs this from.
+const folders = [__dirname, process.cwd()];
+for (const folder of folders) {
+  loadEnvFile(path.join(folder, '.env.local'));
+  loadEnvFile(path.join(folder, '.env'));
+}
+process.env.CHAT_PROFILE_PATH ||=
+  folders
+    .map((folder) => path.join(folder, 'profile.json'))
+    .find((file) => existsSync(file)) ?? path.join(__dirname, 'profile.json');
 
 function logError(error: unknown) {
   const detail = error instanceof Error ? error.stack : String(error);
@@ -140,7 +148,7 @@ if (typeof PhusionPassenger !== 'undefined') {
   server.listen('passenger');
 } else {
   // cPanel can pass a socket path in PORT instead of a number.
-  const port = process.env.PORT || '3001';
+  const port = process.env.PORT || '4000';
   server.listen(Number.isNaN(Number(port)) ? port : Number(port), () => {
     console.log(`Chat API listening on ${port}`);
   });

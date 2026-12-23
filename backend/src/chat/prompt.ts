@@ -3,7 +3,8 @@ import { certificates } from '@/config/achievements';
 import { experiences } from '@/config/experience';
 import { projects } from '@/config/projects';
 import { papers } from '@/config/research';
-import { type Profile, ageOn, dhakaToday } from '@/server/chat/profile';
+
+import { type Profile, ageOn, dhakaToday } from './profile';
 
 /** The public facts, taken from the same files that render the site. */
 function siteFacts() {

@@ -1,0 +1,23 @@
+{
+  "name": "backend",
+  "private": true,
+  "description": "The chat server behind samimreza.me.",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "esbuild src/server.ts --bundle --platform=node --target=node20 --format=cjs --legal-comments=none --outfile=dist/startup.js",
+    "start": "node dist/startup.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.3",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

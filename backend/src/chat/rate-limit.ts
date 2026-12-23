@@ -1,4 +1,4 @@
-import type { ChatConfig } from '@/server/chat/config';
+import type { ChatConfig } from './config';
 
 const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;

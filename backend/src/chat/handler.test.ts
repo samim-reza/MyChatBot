@@ -1,8 +1,9 @@
-import type { AskClaude, AskOptions } from '@/server/chat/claude';
-import { chatConfig } from '@/server/chat/config';
-import { createChatHandler } from '@/server/chat/handler';
-import { parseProfile } from '@/server/chat/profile';
 import { describe, expect, it, vi } from 'vitest';
+
+import type { AskClaude, AskOptions } from './claude';
+import { chatConfig } from './config';
+import { createChatHandler } from './handler';
+import { parseProfile } from './profile';
 
 const profile = parseProfile(
   JSON.stringify({

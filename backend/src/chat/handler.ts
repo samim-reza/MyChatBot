@@ -1,10 +1,11 @@
-import { type AskClaude, askClaude } from '@/server/chat/claude';
-import { LIMITS, chatConfig } from '@/server/chat/config';
-import { type Profile, loadProfile } from '@/server/chat/profile';
-import { dailyPrompt, stablePrompt } from '@/server/chat/prompt';
-import { RateLimiter, visitorIp } from '@/server/chat/rate-limit';
 import type { ChatEvent, ChatTurn } from '@/types/chat';
 import * as z from 'zod';
+
+import { type AskClaude, askClaude } from './claude';
+import { LIMITS, chatConfig } from './config';
+import { type Profile, loadProfile } from './profile';
+import { dailyPrompt, stablePrompt } from './prompt';
+import { RateLimiter, visitorIp } from './rate-limit';
 
 const EMAIL = 'samimreza2111@gmail.com';
 const UNAVAILABLE = `I can't answer right now. Please try again in a moment, or email me at ${EMAIL}.`;

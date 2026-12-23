@@ -1,6 +1,7 @@
-import type { ChatConfig } from '@/server/chat/config';
 import type { ChatTurn } from '@/types/chat';
 import Anthropic from '@anthropic-ai/sdk';
+
+import type { ChatConfig } from './config';
 
 export interface AskOptions {
   config: ChatConfig;

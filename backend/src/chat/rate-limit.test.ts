@@ -1,5 +1,6 @@
-import { RateLimiter, visitorIp } from '@/server/chat/rate-limit';
 import { describe, expect, it } from 'vitest';
+
+import { RateLimiter, visitorIp } from './rate-limit';
 
 const HOUR = 60 * 60 * 1000;
 const START = Date.UTC(2026, 0, 1);

@@ -1,7 +1,8 @@
-import { ageOn, dhakaToday, parseProfile } from '@/server/chat/profile';
-import { dailyPrompt, stablePrompt } from '@/server/chat/prompt';
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+
+import { ageOn, dhakaToday, parseProfile } from './profile';
+import { dailyPrompt, stablePrompt } from './prompt';
 
 describe('age', () => {
   it('changes on the birthday, not before', () => {
@@ -38,7 +39,7 @@ describe('prompt', () => {
 });
 
 // Checks the real private file on machines that have it; CI does not.
-const REAL_PROFILE = 'data/profile.json';
+const REAL_PROFILE = 'profile.json';
 describe.skipIf(!existsSync(REAL_PROFILE))('real profile', () => {
   it('leaks no phone number or birth date into the prompt', () => {
     const profile = parseProfile(readFileSync(REAL_PROFILE, 'utf8'));

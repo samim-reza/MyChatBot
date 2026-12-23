@@ -3,7 +3,7 @@ import path from 'node:path';
 
 /**
  * The private half of the chatbot's knowledge: facts that are not on the site.
- * Everything public (jobs, projects, papers, skills) comes from `src/config`.
+ * Everything public (jobs, projects, papers, skills) comes from `frontend/src/config`.
  *
  * `private` holds values the server may compute with but must never send to
  * the model, so no prompt can talk the bot into revealing them.
@@ -30,8 +30,7 @@ let cached: Profile | null = null;
 export function loadProfile(): Profile {
   if (cached) return cached;
   const file =
-    process.env.CHAT_PROFILE_PATH ||
-    path.join(process.cwd(), 'data', 'profile.json');
+    process.env.CHAT_PROFILE_PATH || path.join(process.cwd(), 'profile.json');
   cached = parseProfile(readFileSync(file, 'utf8'));
   return cached;
 }
