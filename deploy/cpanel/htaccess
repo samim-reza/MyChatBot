@@ -12,3 +12,7 @@ DirectoryIndex index.html
 RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Old addresses. Their files may still be on the host, so redirect explicitly.
+RewriteRule ^(blog|gears|setup)(/.*)?$ / [R=301,L]
+RewriteRule ^assets/documents/cv\.pdf$ /assets/documents/cv-main.pdf [R=301,L]
